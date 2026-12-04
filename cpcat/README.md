@@ -1,7 +1,7 @@
 # CopyCat (`cpcat`)
 
 Copy file contents to the clipboard from the terminal or the file manager.
-Implements `CopyCat_Technical_Specification.md` (v1.1.0-draft) in Rust.
+Implements `docs/SPEC.md` (v1.1.0-draft) in Rust.
 
 | Piece | What it is |
 | :--- | :--- |

@@ -1,0 +1,74 @@
+# ==============================================================================
+# CopyCat (`cpcat`) Global Configuration
+# Edit manually or run `cpcat config set <section.key> <value>`
+# ==============================================================================
+
+[cli]
+# Format used when running `cpcat <single-file>` in the terminal ("raw", "comment", "markdown", "xml")
+single_file_format = "raw"
+# Format used when running `cpcat` with 2+ files, directories, or globs
+multi_file_format = "comment"
+# Include ASCII file tree at the top when copying 2 or more files
+auto_tree_on_multi = true
+# Show desktop toast notifications on CLI runs (terminal summary always prints unless --quiet)
+show_toast = false
+
+[handler]
+# Format used when double-clicking a `.cpcat` file or using "Open With -> CopyCat" on 1 file
+single_file_format = "raw"
+# Format used when selecting multiple files in Finder/Explorer and choosing "Open With -> CopyCat"
+multi_file_format = "comment"
+# Include ASCII file tree when opening multiple files via the GUI handler
+auto_tree_on_multi = false
+# Show native OS toast notification when triggered via GUI / double-click
+show_toast = true
+# Optional action on Windows/Linux toasts ("none", "clear_clipboard")
+toast_action = "clear_clipboard"
+
+[formatting]
+# Automatically strip trailing whitespace from copied files
+trim_trailing_whitespace = false
+# Normalize line endings ("lf", "crlf", "preserve")
+line_endings = "lf"
+# Prefix lines with line numbers by default
+line_numbers = false
+# Custom header/footer templates when format = "custom"
+# Available variables: {{path}}, {{filename}}, {{ext}}, {{size}}, {{lines}}
+custom_header = "--- BEGIN FILE: {{path}} ({{lines}} lines) ---\n"
+custom_footer = "\n--- END FILE: {{path}} ---\n\n"
+
+[notifications]
+# Toast auto-dismiss duration in milliseconds
+duration_ms = 3000
+# Play system notification sound on toast
+sound = false
+# Include estimated LLM token count in toast and CLI summaries
+show_token_estimate = true
+
+[guardrails]
+# Maximum total clipboard payload size in Megabytes before blocking (0 = unlimited)
+max_total_size_mb = 5.0
+# Maximum individual file size in Kilobytes before skipping
+max_file_size_kb = 1024
+# Skip files detected as non-UTF8 / binary via null-byte inspection
+skip_binary_files = true
+# Built-in regex scanner to warn/redact potential API keys or private keys
+redact_secrets = false
+secret_patterns = [
+    "AKIA[0-9A-Z]{16}",
+    "-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----"
+]
+
+[filters]
+# Respect .gitignore and .cpcatignore files automatically
+respect_gitignore = true
+# Global exclusion patterns applied to directory/glob traversals
+global_exclude = [
+    ".git/**",
+    "node_modules/**",
+    "target/**",
+    "dist/**",
+    "*.lock",
+    "package-lock.json",
+    ".env*"
+]
